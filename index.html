@@ -19,13 +19,13 @@ button{cursor:pointer}:focus-visible{outline:2px solid var(--link);outline-offse
 #home{max-width:1100px;margin:auto;padding:24px max(3vw,16px) 48px}img{display:block;width:100%;height:auto}
 h1{position:absolute;clip-path:inset(50%)}#home h2{font:600 30px/1.2 Lora,Georgia,serif;margin:22px 10px 2px}.sub{color:var(--mute);margin:6px 10px 14px}
 .lnk{display:flex;gap:22px;margin:10px}.lnk a{padding:8px 0}
-#demos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}#demos a{border-radius:20px;transition:transform .2s}#demos a:hover{transform:translateY(-3px)}#demos a:first-child{grid-column:1/-1}
+#demos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}#demos a{border-radius:20px;transition:transform .2s}#demos a:hover{transform:translateY(-3px)}#demos a:first-child,#demos a:last-child{grid-column:1/-1}
 @media(max-width:620px){#demos{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="page"><main id="home"><h1>Youssef Nour</h1><img src="previews/banner.svg" width="1220" height="380" alt="Youssef Nour. AI student at AASTMT, into machine learning and building things people can try.">
 <div class="lnk"><a href="https://github.com/youssef962-2">GitHub</a><a href="https://www.linkedin.com/in/youssef-nour-7008b339a">LinkedIn</a></div>
 <h2>Try my projects</h2><p class="sub">Click a picture to open a working demo. All demo data is invented.</p>
-<div id="demos"><a href="#diabetes"><img src="previews/diabetes.svg" alt="Diabetes insulin AI: how real data fooled my first model"></a><a href="#market"><img src="previews/market.svg" alt="Estsmrly: test a stock model honestly, or let it cheat"></a><a href="#diagnosis"><img src="previews/diagnosis.svg" alt="Company diagnosis: raise a price and see when it stops paying"></a><a href="#erp"><img src="previews/erp.svg" alt="ERP platform: close the day and find what is missing"></a><a href="#hex"><img src="previews/hex.svg" alt="Hex: connect your sides before the computer does"></a></div></main></div>
+<div id="demos"><a href="#diabetes"><img src="previews/diabetes.svg" alt="Diabetes insulin AI: how real data fooled my first model"></a><a href="#market"><img src="previews/market.svg" alt="Estsmrly: test a stock model honestly, or let it cheat"></a><a href="#diagnosis"><img src="previews/diagnosis.svg" alt="Company diagnosis: raise a price and see when it stops paying"></a><a href="#erp"><img src="previews/erp.svg" alt="ERP platform: close the day and find what is missing"></a><a href="#hex"><img src="previews/hex.svg" alt="Hex: connect your sides before the computer does"></a><a href="#3d-skill"><img src="previews/3d-skill.webp" width="1000" height="541" loading="lazy" alt="3D animation skill for Claude: one sentence in, a finished 3D film out"></a></div></main></div>
 
 <style>
 #demo{width:100%;max-width:1000px;margin:auto;padding:18px max(3vw,16px) 50px}
@@ -87,6 +87,7 @@ diabetes:{t:'How the data fooled the model',l:'In this invented data, one unit o
   const[g,w]=cv(c,300),sx=x=>w/2+(x-5)*(w-50)/11,sy=y=>150-(y-9)*13;g.fillStyle='#8fb4ff';g.globalAlpha=.7;X.forEach((x,i)=>{g.beginPath();g.arc(sx(x),sy(Y[i]),3.5,0,7);g.fill()});g.globalAlpha=1;g.strokeStyle='#f2b84b';g.lineWidth=4;g.beginPath();g.moveTo(sx(mx-3),sy(my-3*sl));g.lineTo(sx(mx+3),sy(my+3*sl));g.stroke();g.fillStyle=css('--mute');g.fillText('Glucose 4 hours later',8,16);g.fillText('Insulin taken',w-90,292);
   $('#kt').textContent=`Bigger meals get more insulin: ${Math.round(k*100)}%`;$('#b').textContent=f(sl,1);$('#b').className='big '+(Math.abs(sl+2)<.35?'good':'bad')};
  $('#k').oninput=$('#same').onchange=redraw;redraw()}},
+'3d-skill':{t:'3D animation skill for Claude',l:'Describe a film in one sentence and get a finished 3D video: script, scenes, characters, music, sound and captions, in English or Arabic. This film was made with it.',go(s){s.innerHTML=`<video controls playsinline preload="metadata" poster="previews/3d-skill.jpg" src="previews/3d-skill.mp4" style="display:block;width:100%;max-width:400px;aspect-ratio:9/16;border-radius:14px;background:#000"></video><p class="cap">Rendered with Blender and Remotion. Turn the sound on. The skill itself is private.</p>`}},
 hex:{t:'Hex',l:'You are gold. Connect the left and right edges. The computer is blue and connects top to bottom.',go(s){
  s.innerHTML=`<div style="max-width:640px"><svg id="board" viewBox="0 0 640 400"></svg><div class="row" style="margin-top:12px;align-items:center"><b id="st" style="flex:1" aria-live="polite"></b><button class="btn" id="again">New game</button></div></div>`;
  const S=7;let B,over;const nb=(r,c)=>[[r-1,c],[r-1,c+1],[r,c-1],[r,c+1],[r+1,c-1],[r+1,c]].filter(([a,b])=>a>=0&&b>=0&&a<S&&b<S);
