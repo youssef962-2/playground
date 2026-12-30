@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600&display=swap"><title>Youssef Nour | Playground</title>
+<meta name="description" content="Small working demos of projects by Youssef Nour: machine learning, business software and a board game. All data is invented.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--soft:#161f3d;--ink:#f5efe2;--mute:#a3aecb;--line:#2b3761;--link:#ffd07a;--deep:#f2b84b;--hot:#f2b84b;--good:#7fdca4;--bad:#ff8f7d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--soft);font-weight:600}
+.btn.main{background:var(--deep);color:#0b1020;border-color:var(--deep)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#home{max-width:1100px;margin:auto;padding:24px max(3vw,16px) 48px}img{display:block;width:100%;height:auto}
+h1{position:absolute;clip-path:inset(50%)}#home h2{font:600 30px/1.2 Lora,Georgia,serif;margin:22px 10px 2px}.sub{color:var(--mute);margin:6px 10px 14px}
+.lnk{display:flex;gap:22px;margin:10px}.lnk a{padding:8px 0}
+#demos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}#demos a{border-radius:20px;transition:transform .2s}#demos a:hover{transform:translateY(-3px)}#demos a:first-child{grid-column:1/-1}
+@media(max-width:620px){#demos{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="page"><main id="home"><h1>Youssef Nour</h1><img src="previews/banner.svg" width="1220" height="380" alt="Youssef Nour. AI student at AASTMT, into machine learning and building things people can try.">
+<div class="lnk"><a href="https://github.com/youssef962-2">GitHub</a><a href="https://www.linkedin.com/in/youssef-nour-7008b339a">LinkedIn</a></div>
+<h2>Try my projects</h2><p class="sub">Click a picture to open a working demo. All demo data is invented.</p>
+<div id="demos"><a href="#diabetes"><img src="previews/diabetes.svg" alt="Diabetes insulin AI: how real data fooled my first model"></a><a href="#market"><img src="previews/market.svg" alt="Estsmrly: test a stock model honestly, or let it cheat"></a><a href="#diagnosis"><img src="previews/diagnosis.svg" alt="Company diagnosis: raise a price and see when it stops paying"></a><a href="#erp"><img src="previews/erp.svg" alt="ERP platform: close the day and find what is missing"></a><a href="#hex"><img src="previews/hex.svg" alt="Hex: connect your sides before the computer does"></a></div></main></div>
+
+<style>
+#demo{width:100%;max-width:1000px;margin:auto;padding:18px max(3vw,16px) 50px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.bar code{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:14px;flex:1 1 200px;overflow-wrap:anywhere}
+#demo h2{font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,42px);line-height:1.08;letter-spacing:-.02em}#demo .lead{color:var(--mute);margin:8px 0 22px;max-width:62ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}@media(max-width:680px){.two{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row label{flex:1 1 90px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+input[type=number],select{display:block;width:100%;height:44px;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;margin-top:4px;font-weight:400}
+input[type=range]{display:block;width:100%;height:36px;accent-color:var(--hot)}
+.big{font-size:clamp(34px,6vw,54px);font-weight:800;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.good{color:var(--good)}.bad{color:var(--bad)}.panel{background:var(--soft);border-radius:8px;padding:20px}
+.sales{list-style:none;padding:0;margin:0 0 14px}.sales li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}.sales button{border:0;background:none;color:var(--link);min-height:40px}
+canvas,#board{width:100%;display:block}.cap{font-size:14px;color:var(--mute);margin-top:12px}
+</style>
+<main id="demo" hidden><div class="bar"><a class="btn" style="display:grid;place-items:center" href="#top">All demos</a></div><div id="stage"></div></main>
+
+<script>{
+const $=q=>document.querySelector(q),f=(n,d=3)=>n.toFixed(d);
+const hx=(x,y,r)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i+Math.PI/6;return f(x+r*Math.cos(a),1)+','+f(y+r*Math.sin(a),1)}).join(' ');
+
+const css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296},gau=()=>Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(6.2832*rnd());
+const cv=(c,h)=>{const d=devicePixelRatio||1,w=c.clientWidth;c.width=w*d;c.height=h*d;c.style.height=h+'px';const g=c.getContext('2d');g.scale(d,d);g.font='13px system-ui';return[g,w]};
+let redraw=()=>{};
+
+const demos={
+erp:{t:'Close the day',l:'Add a few sales, then type what was counted in the drawer. The system finds the difference, the way the real platform does.',go(s){
+ let sales=[['Cash',12.5],['KNET',30],['Cash',6]];
+ s.innerHTML=`<div class="two"><div><ul class="sales" id="sl"></ul><div class="row"><label>Amount<input id="amt" type="number" min="0" step="0.25" value="8"></label><label>Paid by<select id="how"><option>Cash</option><option>KNET</option><option>Wamd</option></select></label><button class="btn" id="add" style="margin-bottom:12px">Add sale</button></div></div>
+ <div class="panel"><div class="row">${['Cash','KNET','Wamd'].map(k=>`<label>${k} counted<input id="c${k}" type="number" min="0" step="0.25" value="${{Cash:15,KNET:30,Wamd:0}[k]}"></label>`).join('')}</div><div id="res"></div></div></div>`;
+ const up=()=>{$('#sl').innerHTML=sales.map((x,i)=>`<li><span>${x[0]}</span><b>${f(x[1])}</b><button data-i="${i}">Cancel</button></li>`).join('');
+  const rec=sales.reduce((a,x)=>a+x[1],0),cnt=['Cash','KNET','Wamd'].reduce((a,k)=>a+(+$('#c'+k).value||0),0),d=Math.round((cnt-rec)*1000)/1000;
+  $('#res').innerHTML=`<div>Recorded ${f(rec)}, counted ${f(cnt)}</div><div class="big ${d<0?'bad':'good'}">${d?f(Math.abs(d)):'Matches'}</div><div>${d<0?'missing from the drawer':d>0?'extra: a sale was paid but not recorded?':'every payment is accounted for'}</div>`};
+ $('#add').onclick=()=>{const v=+$('#amt').value;if(v>0){sales.push([$('#how').value,v]);up()}};
+ $('#sl').onclick=e=>{const i=e.target.dataset.i;if(i!=null){sales.splice(i,1);up()}};s.querySelectorAll('.panel input').forEach(i=>i.oninput=up);up()}},
+diagnosis:{t:'Should this shop raise its prices?',l:'An invented shop sells 5,000 a month and keeps 60% after materials. Move the sliders to see what a price rise does to profit.',go(s){
+ s.innerHTML=`<div class="two"><div><label><span id="rt"></span><input id="r" type="range" min="0" max="30" value="10"></label><label><span id="et"></span><input id="e" type="range" min="0" max="40" value="12"></label></div><div class="panel"><div>Monthly profit changes by</div><div class="big" id="p"></div><div id="w"></div></div></div>`;
+ const up=()=>{const r=$('#r').value/100,e=$('#e').value/10,R=5000,m=.6,k=(1+r)**-e,p=R*((1+r)*k-1)-R*(1-m)*(k-1),be=r/(r+m);
+  $('#rt').textContent=`Price rise: ${Math.round(r*100)}%`;$('#et').textContent=`Customers lost for each 1% rise: ${f(e,1)}%`;
+  $('#p').textContent=(p>=0?'+':'-')+Math.abs(Math.round(p)).toLocaleString('en');$('#p').className='big '+(p<0?'bad':'good');
+  $('#w').textContent=`Sales volume falls ${Math.round((1-k)*100)}%. This rise stops paying above ${Math.round(be*100)}%.`};
+ $('#r').oninput=$('#e').oninput=up;up()}},
+market:{t:'Honest test or cheating test?',l:'A model picks 5 of 30 invented stocks each month. Let it peek at the future and it looks brilliant. That is the mistake Estsmrly is built to avoid.',go(s){
+ s.innerHTML=`<div class="row" style="margin-bottom:14px"><button class="btn main" id="h">Honest: past only</button><button class="btn" id="c">Cheating: sees the future</button><button class="btn" id="n">New market</button></div><canvas id="g" role="img" aria-label="Growth of the picks against the market average"></canvas><p class="cap" id="gc"></p>`;
+ let peek=false,data;const N=30,T=72,F=30,make=()=>{data=[];for(let t=0;t<T;t++)data.push(Array.from({length:N},()=>{const x=Array.from({length:F},gau);return{x,y:.004+.007*x[0]+.005*x[1]+.07*gau()}}))};
+ const run=()=>{const sum=new Float64Array(F),add=m=>{const a=m.reduce((q,z)=>q+z.y,0)/N;m.forEach(z=>z.x.forEach((v,j)=>sum[j]+=v*(z.y-a)))};if(peek)data.forEach(add);let a=1,b=1;const A=[1],B=[1];data.forEach((m,t)=>{if(t>=12){const o=m.map(z=>[z.x.reduce((q,v,j)=>q+v*sum[j],0),z.y]).sort((p,q)=>q[0]-p[0]);a*=1+o.slice(0,5).reduce((q,z)=>q+z[1],0)/5;b*=1+m.reduce((q,z)=>q+z.y,0)/N;A.push(a);B.push(b)}if(!peek)add(m)});return[A,B]};
+ redraw=()=>{const c=$('#g');if(!c)return;const[g,w]=cv(c,300),[A,B]=run(),hi=Math.max(...A,...B),lo=Math.min(...A,...B),X=i=>10+i*(w-20)/(A.length-1),Y=v=>280-(v-lo)/(hi-lo)*250;
+  [[B,css('--mute'),2.5],[A,'#f2b84b',4]].forEach(([L,k,z])=>{g.strokeStyle=k;g.lineWidth=z;g.lineJoin='round';g.beginPath();L.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));g.stroke()});
+  $('#gc').textContent=`Gold, the model's picks: ×${f(A.at(-1),2)}. Grey, the average of all stocks: ×${f(B.at(-1),2)}. 60 invented months, no trading costs. Not investment advice.`;
+  $('#h').className='btn'+(peek?'':' main');$('#c').className='btn'+(peek?' main':'')};
+ $('#h').onclick=()=>{peek=false;redraw()};$('#c').onclick=()=>{peek=true;redraw()};$('#n').onclick=()=>{make();redraw()};make();redraw()}},
+diabetes:{t:'How the data fooled the model',l:'In this invented data, one unit of insulin always lowers glucose by 2.0. People take more insulin when they eat more, and that hides the effect. Move the slider to see it happen.',go(s){
+ s.innerHTML=`<div class="two"><div><canvas id="d" role="img" aria-label="Glucose later against insulin taken"></canvas></div><div><label><span id="kt"></span><input id="k" type="range" min="0" max="100" value="100"></label><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input id="same" type="checkbox" style="width:22px;height:22px;accent-color:#f2b84b">Compare only equal meals</label><div class="panel"><div>The model thinks one unit changes glucose by</div><div class="big" id="b"></div><div>The truth is -2.0</div></div></div></div><p class="cap">Illustration only. It does not calculate a dose. On the real data the first model found -0.04.</p>`;
+ seed=11;const P=Array.from({length:260},()=>[gau(),gau(),gau()]);
+ redraw=()=>{const c=$('#d');if(!c)return;const k=$('#k').value/100,same=$('#same').checked,pts=P.map(([a,b,e])=>{const m=60+22*a,q=5+k*(m-60)/12+.9*b;return[q,9+.17*(m-60)-2*(q-5)+.8*e,m]});
+  const res=i=>{const mm=pts.reduce((a,p)=>a+p[2],0)/pts.length,mi=pts.reduce((a,p)=>a+p[i],0)/pts.length;let x=0,y=0;pts.forEach(p=>{x+=(p[2]-mm)*(p[i]-mi);y+=(p[2]-mm)**2});return pts.map(p=>p[i]-(same?x/y*(p[2]-mm):0))};
+  const X=res(0),Y=res(1),n=X.length,mx=X.reduce((a,b)=>a+b)/n,my=Y.reduce((a,b)=>a+b)/n;let u=0,v=0;X.forEach((x,i)=>{u+=(x-mx)*(Y[i]-my);v+=(x-mx)**2});const sl=u/v;
+  const[g,w]=cv(c,300),sx=x=>w/2+(x-5)*(w-50)/11,sy=y=>150-(y-9)*13;g.fillStyle='#8fb4ff';g.globalAlpha=.7;X.forEach((x,i)=>{g.beginPath();g.arc(sx(x),sy(Y[i]),3.5,0,7);g.fill()});g.globalAlpha=1;g.strokeStyle='#f2b84b';g.lineWidth=4;g.beginPath();g.moveTo(sx(mx-3),sy(my-3*sl));g.lineTo(sx(mx+3),sy(my+3*sl));g.stroke();g.fillStyle=css('--mute');g.fillText('Glucose 4 hours later',8,16);g.fillText('Insulin taken',w-90,292);
+  $('#kt').textContent=`Bigger meals get more insulin: ${Math.round(k*100)}%`;$('#b').textContent=f(sl,1);$('#b').className='big '+(Math.abs(sl+2)<.35?'good':'bad')};
+ $('#k').oninput=$('#same').onchange=redraw;redraw()}},
+hex:{t:'Hex',l:'You are gold. Connect the left and right edges. The computer is blue and connects top to bottom.',go(s){
+ s.innerHTML=`<div style="max-width:640px"><svg id="board" viewBox="0 0 640 400"></svg><div class="row" style="margin-top:12px;align-items:center"><b id="st" style="flex:1" aria-live="polite"></b><button class="btn" id="again">New game</button></div></div>`;
+ const S=7;let B,over;const nb=(r,c)=>[[r-1,c],[r-1,c+1],[r,c-1],[r,c+1],[r+1,c-1],[r+1,c]].filter(([a,b])=>a>=0&&b>=0&&a<S&&b<S);
+ const dist=p=>{const D=Array(S*S).fill(99),Q=[];const cost=i=>B[i]===p?0:B[i]?99:1;for(let i=0;i<S;i++){const k=p===1?i*S:i;D[k]=cost(k);Q.push(k)}while(Q.length){Q.sort((a,b)=>D[a]-D[b]);const k=Q.shift();for(const[a,b]of nb(Math.floor(k/S),k%S)){const j=a*S+b,z=D[k]+cost(j);if(z<D[j]&&z<99){D[j]=z;Q.push(j)}}}let m=99;for(let i=0;i<S;i++)m=Math.min(m,D[p===1?i*S+S-1:(S-1)*S+i]);return m};
+ const draw=()=>{let h='';for(let r=0;r<S;r++)for(let c=0;c<S;c++){const i=r*S+c,x=62+c*54+r*27,y=46+r*48;h+=`<polygon data-i="${i}" ${B[i]||over?'':`tabindex="0" role="button" aria-label="Row ${r+1}, column ${c+1}" style="cursor:pointer"`} points="${hx(x,y,29)}" fill="${B[i]===1?'#f2b84b':B[i]===2?'#8fb4ff':'var(--soft)'}" stroke="var(--mute)" stroke-width="1.5"/>`}
+  $('#board').innerHTML=`<path d="M50 12H420" stroke="#8fb4ff" stroke-width="7" stroke-linecap="round"/><path d="M212 370H582" stroke="#8fb4ff" stroke-width="7" stroke-linecap="round"/><path d="M22 52L184 342" stroke="#f2b84b" stroke-width="7" stroke-linecap="round"/><path d="M428 38L592 328" stroke="#f2b84b" stroke-width="7" stroke-linecap="round"/>`+h};
+ const say=t=>$('#st').textContent=t,start=()=>{B=Array(S*S).fill(0);over=false;draw();say('Your move')};
+ const play=i=>{if(over||B[i])return;B[i]=1;if(!dist(1)){over=true;draw();return say('You connected the edges. You win!')}let best=-1e9,k=-1;B.forEach((v,j)=>{if(v)return;B[j]=2;const q=dist(1)*1.1-dist(2)-Math.hypot(Math.floor(j/S)-3,j%S-3)*.03;B[j]=0;if(q>best){best=q;k=j}});B[k]=2;if(!dist(2)){over=true;say('The computer connected first. Try again?')}else say('Your move');draw()};
+ $('#board').onclick=e=>e.target.dataset.i&&play(+e.target.dataset.i);$('#board').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.i){e.preventDefault();play(+e.target.dataset.i)}};$('#again').onclick=start;start()}}};
+
+const route=()=>{const k=location.hash.slice(1),d=demos[k];redraw=()=>{};$('#page').hidden=!!d;$('#demo').hidden=!d;if(d){$('#stage').innerHTML=`<h2>${d.t}</h2><p class="lead">${d.l}</p><div id="in"></div>`;d.go($('#in'));scrollTo(0,0)}else{$('#stage').innerHTML='';const e=k&&document.getElementById(k);if(e)e.scrollIntoView();else if(k==='top')scrollTo(0,0)}};
+addEventListener('hashchange',route);addEventListener('resize',()=>redraw());route();
+}</script></body></html>
